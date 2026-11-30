@@ -11,7 +11,7 @@ This page holds the firmware used to verify the **Arm Motion Control** board's h
 * **Language:** C. One 1 ms main loop runs a small state machine.
 * **Debug interface:** the on-board button SW1 (BTN_DBG, RE1) and LED DS2 (LED_DBG, RE0). The code does not use the UART.
 
-**Download:** MPLAB X project, [*Zip download*](Arm_Control_MPLABX_Code.zip). Unzip it, then in MPLAB X choose **File → Open Project** and select the `Arm_Control.X` folder.
+**Download:** MPLAB X project, firmware 1.2, [*Zip download*](Arm_Control_MPLABX_Code.zip). Unzip it, then in MPLAB X choose **File → Open Project** and select the `Arm_Control.X` folder.
 
 ## Code Structure
 
@@ -95,6 +95,7 @@ stateDiagram-v2
     DONE --> MOVE_TO_PICK: RUN_REQ = 1, next cycle
     DONE --> IDLE: RUN_REQ = 0
     FAULT --> WAIT_GRIP: new Start press
+    FAULT --> MOVE_TO_PLACE: SW1 debug press
 ```
 
 **Figure 1:** APP mode state machine. SAFE_OK = 0 in any state sends the board to STOP (not drawn).
@@ -102,6 +103,10 @@ stateDiagram-v2
 * **Safety first.** Every loop checks SAFE_OK before anything else. SAFE_OK = 0 sets both PWM outputs to 0 % within 1 ms. A restart needs SAFE_OK = 1 and a new Start press (RUN_REQ 0 → 1). An interrupted move then finishes the time it had left.
 * **Speed.** SPEED_SET is averaged over 8 ADC samples and read at the start of each cycle. 0 V gives 35 % duty and 3.3 V gives 100 %. The move time is scaled by 60 % ÷ duty, so the arm turns about the same angle at any speed. The place move uses the same duty and time as the pick move, so the arm returns to its start position.
 * **Pause.** If RUN_REQ goes to 0 during a move, the move finishes and the arm waits before the next one.
+* **Debug override.** A short press of SW1 stands in for the gripper signal that the arm is waiting for, so the cycle can still be shown if the force sensor does not trigger.
+    * While waiting for a grip, or in FAULT after a failed grip, it counts as OBJ_HELD = 1.
+    * While waiting for a release, or in FAULT after a failed release, it counts as OBJ_HELD = 0.
+    * It never overrides SAFE_OK or RUN_REQ, and it does nothing while the motor is moving.
 * **Debug LED DS2:**
 
     | State | DS2 |
