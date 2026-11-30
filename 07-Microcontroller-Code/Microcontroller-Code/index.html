@@ -1094,7 +1094,7 @@
 <li><strong>Language:</strong> C. One 1 ms main loop runs a small state machine.</li>
 <li><strong>Debug interface:</strong> the on-board button SW1 (BTN_DBG, RE1) and LED DS2 (LED_DBG, RE0). The code does not use the UART.</li>
 </ul>
-<p><strong>Download:</strong> MPLAB X project, <a href="../Arm_Control_MPLABX_Code.zip"><em>Zip download</em></a>. Unzip it, then in MPLAB X choose <strong>File → Open Project</strong> and select the <code>Arm_Control.X</code> folder.</p>
+<p><strong>Download:</strong> MPLAB X project, firmware 1.2, <a href="../Arm_Control_MPLABX_Code.zip"><em>Zip download</em></a>. Unzip it, then in MPLAB X choose <strong>File → Open Project</strong> and select the <code>Arm_Control.X</code> folder.</p>
 <h2 id="code-structure">Code Structure</h2>
 <table>
 <thead>
@@ -1294,12 +1294,19 @@
     RELEASE --&gt; DONE: OBJ_HELD = 0
     DONE --&gt; MOVE_TO_PICK: RUN_REQ = 1, next cycle
     DONE --&gt; IDLE: RUN_REQ = 0
-    FAULT --&gt; WAIT_GRIP: new Start press</code></pre>
+    FAULT --&gt; WAIT_GRIP: new Start press
+    FAULT --&gt; MOVE_TO_PLACE: SW1 debug press</code></pre>
 <p><strong>Figure 1:</strong> APP mode state machine. SAFE_OK = 0 in any state sends the board to STOP (not drawn).</p>
 <ul>
 <li><strong>Safety first.</strong> Every loop checks SAFE_OK before anything else. SAFE_OK = 0 sets both PWM outputs to 0 % within 1 ms. A restart needs SAFE_OK = 1 and a new Start press (RUN_REQ 0 → 1). An interrupted move then finishes the time it had left.</li>
 <li><strong>Speed.</strong> SPEED_SET is averaged over 8 ADC samples and read at the start of each cycle. 0 V gives 35 % duty and 3.3 V gives 100 %. The move time is scaled by 60 % ÷ duty, so the arm turns about the same angle at any speed. The place move uses the same duty and time as the pick move, so the arm returns to its start position.</li>
 <li><strong>Pause.</strong> If RUN_REQ goes to 0 during a move, the move finishes and the arm waits before the next one.</li>
+<li><strong>Debug override.</strong> A short press of SW1 stands in for the gripper signal that the arm is waiting for, so the cycle can still be shown if the force sensor does not trigger.<ul>
+<li>While waiting for a grip, or in FAULT after a failed grip, it counts as OBJ_HELD = 1.</li>
+<li>While waiting for a release, or in FAULT after a failed release, it counts as OBJ_HELD = 0.</li>
+<li>It never overrides SAFE_OK or RUN_REQ, and it does nothing while the motor is moving.</li>
+</ul>
+</li>
 <li>
 <p><strong>Debug LED DS2:</strong></p>
 <table>
