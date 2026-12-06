@@ -361,6 +361,46 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../08-Hardware-V2/Hardware-V2/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Hardware V2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-Resources/Resources/" class="md-tabs__link">
+          
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../Appendix/" class="md-tabs__link">
           
   
@@ -554,6 +594,15 @@
   <a href="#block-diagram" class="md-nav__link">
     <span class="md-ellipsis">
       Block Diagram
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-each-block-meets-the-product-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      How Each Block Meets the Product Requirements
     </span>
   </a>
   
@@ -870,6 +919,98 @@
     
       
         
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../08-Hardware-V2/Hardware-V2/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Hardware V2
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../09-Resources/Resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    09 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
         
       
@@ -951,6 +1092,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-each-block-meets-the-product-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      How Each Block Meets the Product Requirements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#resources" class="md-nav__link">
     <span class="md-ellipsis">
       Resources
@@ -1004,6 +1154,7 @@
 </ul>
 </li>
 <li><strong>Team connection:</strong> the board connects to the Gripper &amp; Object Handling board through the 8-pin team link: a 2 × 4 pin header (J3) and female-to-female jumper wires, one per signal.<ul>
+<li><strong>As built:</strong> the lab had no female-to-female jumper wires, so in the final team verification all three boards were wired to a solderless breadboard used only as a wiring bus. The Gripper board runs at 5 V, so its OBJ_HELD output reached this board through a 1.3 kΩ series resistor.</li>
 <li>It receives SAFE_OK, RUN_REQ, OBJ_HELD and the analog SPEED_SET.</li>
 <li>It sends GRIP_CMD and ARM_IN_POS.</li>
 <li>Pin 7 (GRIP_FORCE) is not used on this board and is left open. Pin 8 is GND.</li>
@@ -1014,6 +1165,89 @@
 <h2 id="block-diagram">Block Diagram</h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../Arm_Motion_Control_Individual_Block_Diagram.png" data-desc-position="bottom"><img alt="Arm Motion Control individual block diagram" src="../Arm_Motion_Control_Individual_Block_Diagram.png"></a>
 <strong>Figure 1:</strong> Arm Motion Control individual block diagram.</p>
+<h2 id="how-each-block-meets-the-product-requirements">How Each Block Meets the Product Requirements</h2>
+<p>The product requirements (PR-01 to PR-18) are defined on the team's <a href="https://egr304-2026-f-107.github.io/04-Product-Requirements/">Product Requirements</a> page.</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>What it does</th>
+<th>Product requirements it supports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9 V adapter and barrel jack J1</td>
+<td>External supply for the motor side, so no mains wiring is on the board</td>
+<td>PR-14, PR-15</td>
+</tr>
+<tr>
+<td>Fuse F1 and diode D1</td>
+<td>F1 opens on a sustained short or stall; D1 blocks a reversed adapter</td>
+<td>PR-12, PR-14</td>
+</tr>
+<tr>
+<td>LM317T, 6.0 V motor rail</td>
+<td>Holds the motor voltage at its 6 V rating, so speed depends only on the PWM duty</td>
+<td>PR-02, PR-14</td>
+</tr>
+<tr>
+<td>L7805, 5 V logic rail</td>
+<td>Supplies the FAN8100N logic and the power LED DS1</td>
+<td>PR-14</td>
+</tr>
+<tr>
+<td>PIC18F57Q43 Curiosity Nano</td>
+<td>Runs the state machine, PWM, ADC and team-link I/O; USB programming lets a student change and reload the code</td>
+<td>PR-01, PR-07, PR-15, PR-16</td>
+</tr>
+<tr>
+<td>FAN8100N H-bridge</td>
+<td>Drives the motor forward and in reverse from two PWM pins; both inputs are pulled low, so the motor is off during reset</td>
+<td>PR-01, PR-07, PR-12, PR-14</td>
+</tr>
+<tr>
+<td>FIT0579 gearmotor</td>
+<td>Moves the arm joint between the pick and place positions</td>
+<td>PR-01, PR-02, PR-07</td>
+</tr>
+<tr>
+<td>Team-link inputs (SAFE_OK, RUN_REQ, OBJ_HELD)</td>
+<td>10 kΩ pull-downs make a missing wire read 0, which the firmware treats as stop</td>
+<td>PR-01, PR-12</td>
+</tr>
+<tr>
+<td>Team-link outputs (GRIP_CMD, ARM_IN_POS)</td>
+<td>Tell the Gripper board when to close and when the arm is in position</td>
+<td>PR-01, PR-03, PR-08</td>
+</tr>
+<tr>
+<td>SPEED_SET input (ADC with RC filter)</td>
+<td>Lets the user change the arm speed from the User board knob</td>
+<td>PR-07, PR-16</td>
+</tr>
+<tr>
+<td>Debug LED DS2 and button SW1</td>
+<td>Show the firmware state and run the stand-alone motor and link tests</td>
+<td>PR-15, PR-18</td>
+</tr>
+<tr>
+<td>Test points TP1–TP3 and test header J5</td>
+<td>Make the rails and the PWM signals easy to measure</td>
+<td>PR-14, PR-18</td>
+</tr>
+<tr>
+<td>Expansion header J4</td>
+<td>Spare 3.3 V, GND and analog-capable pins for a future position sensor</td>
+<td>PR-10, PR-11</td>
+</tr>
+<tr>
+<td>Common ground</td>
+<td>One reference for USB, the 9 V supply and team-link pin 8</td>
+<td>PR-14</td>
+</tr>
+</tbody>
+</table>
 <h2 id="resources">Resources</h2>
 <p>The block diagram source files (the editable draw.io file and the exported PNG) are available as a <a href="../Arm_Motion_Control_Individual_Block_Diagram_source.zip"><em>Zip download</em></a>. The draw.io file can also be opened directly: <a href="../Arm_Motion_Control_Individual_Block_Diagram.drawio"><em>Arm_Motion_Control_Individual_Block_Diagram.drawio</em></a>.</p>
 

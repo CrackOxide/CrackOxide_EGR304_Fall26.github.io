@@ -359,6 +359,46 @@
     
     
       <li class="md-tabs__item">
+        <a href="08-Hardware-V2/Hardware-V2/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Hardware V2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="09-Resources/Resources/" class="md-tabs__link">
+          
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="Appendix/" class="md-tabs__link">
           
   
@@ -493,6 +533,15 @@
   <a href="#my-contribution" class="md-nav__link">
     <span class="md-ellipsis">
       My Contribution
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#final-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Status
     </span>
   </a>
   
@@ -852,6 +901,98 @@
     
       
         
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="08-Hardware-V2/Hardware-V2/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Hardware V2
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="09-Resources/Resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    09 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
         
       
@@ -943,6 +1084,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#final-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Status
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#where-to-find-things" class="md-nav__link">
     <span class="md-ellipsis">
       Where to find things
@@ -987,7 +1137,7 @@ as part of<br>
 <font size="8"> Simple Educational Robotic Arm</font><br>
 for<br>
 <font size="5"> Team 107 </font><br><p></p>
-<p><strong>Submission: Oct 30, 2026</strong>
+<p><strong>Final Report: December 2026</strong>
 </p></center><p></p>
 <h2 id="introduction">Introduction</h2>
 <p>This datasheet documents the <strong>Arm Motion Control</strong> subsystem of Team 107's robotic arm, designed by Yixiang Ren for EGR 304 Embedded Systems Design at Arizona State University. It collects the design work for this one board: the block diagram, how each part was chosen, the bill of materials, the schematic and the power budget. A reader can use it to understand, build, test or modify the board without other documents.</p>
@@ -1028,6 +1178,14 @@ for<br>
 <li><strong>Team link:</strong> on the 8-pin team link (2 × 4 pin header and jumper wires) it reads SAFE_OK, RUN_REQ, OBJ_HELD and the analog SPEED_SET, and it sends GRIP_CMD and ARM_IN_POS. An unplugged wire reads as "stop".</li>
 <li><strong>Debug and expansion:</strong> a status LED, a push button, test points on both rails and GND, a 0.1 in test header (J5) and a spare-I/O header (J4) make the board easy to test and to extend.</li>
 </ul>
+<h3 id="final-status">Final Status</h3>
+<ul>
+<li><strong>Individual check-off:</strong> the board was manufactured, assembled and passed the individual Hardware Verification.</li>
+<li><strong>Team check-off:</strong> it passed the Team System Verification together with the Gripper and User Controls boards.</li>
+<li><strong>Final firmware:</strong> version 1.3.</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="06-PCB-Design/PCB_Assembled_Top.jpg" data-desc-position="bottom"><img alt="Assembled Arm Motion Control board" src="06-PCB-Design/PCB_Assembled_Top.jpg"></a>
+<strong>Figure 1:</strong> The finished Arm Motion Control board, with the Curiosity Nano fitted.</p>
 <h3 id="where-to-find-things">Where to find things</h3>
 <table>
 <thead>
@@ -1064,6 +1222,14 @@ for<br>
 <tr>
 <td><a href="07-Microcontroller-Code/Microcontroller-Code/">07 Microcontroller Code</a></td>
 <td>The MPLAB X firmware used to verify the board: test mode, team state machine and project zip</td>
+</tr>
+<tr>
+<td><a href="08-Hardware-V2/Hardware-V2/">08 Hardware V2.0</a></td>
+<td>What a second version of this board should change, and why</td>
+</tr>
+<tr>
+<td><a href="09-Resources/Resources/">09 Resources</a></td>
+<td>The final code project and every download for this board in one place</td>
 </tr>
 <tr>
 <td><a href="Appendix/">Appendix</a></td>

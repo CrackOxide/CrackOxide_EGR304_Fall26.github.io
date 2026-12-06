@@ -361,6 +361,46 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../08-Hardware-V2/Hardware-V2/" class="md-tabs__link">
+          
+  
+    
+  
+  08 Hardware V2
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-Resources/Resources/" class="md-tabs__link">
+          
+  
+    
+  
+  09 Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../Appendix/" class="md-tabs__link">
           
   
@@ -716,6 +756,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#as-built-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      As-Built Notes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#resources" class="md-nav__link">
     <span class="md-ellipsis">
       Resources
@@ -888,6 +937,98 @@
     
       
         
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../08-Hardware-V2/Hardware-V2/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    08 Hardware V2
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../09-Resources/Resources/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    09 Resources
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
           
         
       
@@ -981,6 +1122,15 @@
   <a href="#how-the-schematic-meets-the-user-needs-and-product-requirements" class="md-nav__link">
     <span class="md-ellipsis">
       How the Schematic Meets the User Needs and Product Requirements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#as-built-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      As-Built Notes
     </span>
   </a>
   
@@ -1312,8 +1462,20 @@
 </tbody>
 </table>
 <p><strong>Signal path, start to finish:</strong> the User board raises SAFE_OK and RUN_REQ → the PIC reads SPEED_SET on the ADC and drives PWM on RC4 (forward) or RC5 (reverse) → the FAN8100N switches the 6 V rail across the motor → when the move is done the PIC raises ARM_IN_POS and GRIP_CMD → the Gripper board answers on OBJ_HELD → the arm moves to the place position. At any point, SAFE_OK going low sets both PWM outputs to 0 % and the motor stops.</p>
+<h2 id="as-built-notes">As-Built Notes</h2>
+<p>The manufactured board follows rev 2.5 exactly; no traces were cut and no jumper wires were added. Only the parts fitted differ:</p>
+<ul>
+<li><strong>DS2</strong> is a red 3 mm LED, not the yellow LED in the BOM. R10 is unchanged.</li>
+<li><strong>J5</strong>, the PWM test header, was not populated. The PWM signals were measured on the Nano header pins instead.</li>
+<li><strong>The VR1 heat sink</strong> was not fitted. The motor ran unloaded in the demos, so VR1 dissipated much less than the stall case in the power budget.</li>
+<li><strong>J3</strong> is fitted with a shrouded (boxed) 2 × 4 header with the same pinout.</li>
+</ul>
 <h2 id="resources">Resources</h2>
-<p>The schematic (rev 2.5) is available as a <a href="../Arm_Motion_Control.pdf"><em>PDF download</em></a>. The complete KiCad project (schematic, PCB layout and the YR_Custom symbol and footprint libraries) and the Gerber files are on the <a href="../../06-PCB-Design/PCB-Design/">PCB Design</a> page.</p>
+<ul>
+<li>Schematic (rev 2.5, as manufactured): <a href="../Arm_Motion_Control.pdf"><em>PDF download</em></a></li>
+<li>Complete KiCad project, including the schematic, the PCB layout and the YR_Custom symbol and footprint libraries: <a href="../../06-PCB-Design/Arm_Motion_Control_KiCad.zip"><em>Zip download</em></a></li>
+<li>Gerber files and photos of the manufactured board: on the <a href="../../06-PCB-Design/PCB-Design/">PCB Design</a> page.</li>
+</ul>
 
 
 
