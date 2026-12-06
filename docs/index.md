@@ -8,7 +8,7 @@ as part of<br>
 for<br>
 <font size= "5"> Team 107 </font><br>
 
-**Final Report: December 2026**
+<b>Final Report: December 2026</b>
 </center>
 
 ## Introduction
