@@ -11,7 +11,7 @@ This page holds the firmware used to verify the **Arm Motion Control** board's h
 * **Language:** C. One 1 ms main loop runs a small state machine.
 * **Debug interface:** the on-board button SW1 (BTN_DBG, RE1) and LED DS2 (LED_DBG, RE0). The code does not use the UART.
 
-**Download:** MPLAB X project, firmware 1.2, [*Zip download*](Arm_Control_MPLABX_Code.zip). Unzip it, then in MPLAB X choose **File → Open Project** and select the `Arm_Control.X` folder.
+**Download:** MPLAB X project, firmware 1.3 (the version used in the Team System Verification), [*Zip download*](Arm_Control_MPLABX_Code.zip). Unzip it, then in MPLAB X choose **File → Open Project** and select the `Arm_Control.X` folder.
 
 ## Code Structure
 
@@ -102,7 +102,7 @@ stateDiagram-v2
 
 * **Safety first.** Every loop checks SAFE_OK before anything else. SAFE_OK = 0 sets both PWM outputs to 0 % within 1 ms. A restart needs SAFE_OK = 1 and a new Start press (RUN_REQ 0 → 1). An interrupted move then finishes the time it had left.
 * **Speed.** SPEED_SET is averaged over 8 ADC samples and read at the start of each cycle. 0 V gives 35 % duty and 3.3 V gives 100 %. The move time is scaled by 60 % ÷ duty, so the arm turns about the same angle at any speed. The place move uses the same duty and time as the pick move, so the arm returns to its start position.
-* **Pause.** If RUN_REQ goes to 0 during a move, the move finishes and the arm waits before the next one.
+* **Pause.** If RUN_REQ goes to 0 during a move, the move finishes and the arm waits before the next one. While RUN_REQ = 0, the grip and release timeouts stop counting, because the Gripper board holds its claw still while RUN_REQ = 0. This was added in firmware 1.3, after the team firmware was compared, so that a pause at the pick or place position no longer ends in FAULT.
 * **Debug override.** A short press of SW1 stands in for the gripper signal that the arm is waiting for, so the cycle can still be shown if the force sensor does not trigger.
     * While waiting for a grip, or in FAULT after a failed grip, it counts as OBJ_HELD = 1.
     * While waiting for a release, or in FAULT after a failed release, it counts as OBJ_HELD = 0.

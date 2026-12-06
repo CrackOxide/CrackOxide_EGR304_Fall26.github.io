@@ -85,6 +85,15 @@ These parts are handed out in class or taken from Peralta 109 stock, so they are
 * **Team link:** J3 is an unshrouded 2 x 4 pin header, and the link to the Gripper board uses eight female-to-female jumper wires (one per signal). The header is not keyed, so pin 1 and the signal names are marked next to it, and GND uses a fixed wire colour.
 * **Motor:** the Pololu #2370 was replaced by the DFRobot FIT0579 from Mouser for budget and efficiency reasons (see [Component Selection](../02-Component-Selection/Component-Selection.md)).
 
+**As built (final board):**
+
+* DS2 was fitted with a red 3 mm LED from the kit, not the yellow WP710A10YD.
+* J5 was not populated.
+* The VR1 heat sink was not fitted.
+* J3 is a shrouded 2 × 4 header.
+
+See [Schematic, as-built notes](../04-Schematic/schematic.md#as-built-notes).
+
 ## Resources
 
 * The same BOM as a spreadsheet: [bom.csv](bom.csv)

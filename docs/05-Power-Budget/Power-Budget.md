@@ -52,6 +52,11 @@ The budget shows the following:
 
 **How the budget shaped the design:** it is the reason the 6 V rail uses an LM317T with a heat sink and not a bare regulator, the reason the input supply is 9 V (high enough for the LM317T dropout, low enough to keep VR1 under about 1.6 W; a 12 V adapter would push VR1 to about 3.5 W), and the reason F1 is a 1 A slow-blow fuse. It also confirmed that the Curiosity Nano can stay on USB power, because the 3.3 V loads need only about 99 mA of its 500 mA regulator.
 
+**As built:**
+
+* The VR1 heat sink was not fitted on the final board. In the demos the motor ran without a load, so it never drew stall current, and VR1 dissipated far less than the 1.6 W worst case.
+* With a real arm load the motor could stall, and then the heat sink is needed. This is one of the [Hardware V2.0](../08-Hardware-V2/Hardware-V2.md) items.
+
 ## Resources
 
 The power budget is available as a [*PDF download*](Power_Budget_Arm_Motion_Control.pdf), as the [*Excel sheet*](Power_Budget_Arm_Motion_Control.xlsx), and as a [*Zip of both*](Power_Budget_Arm_Motion_Control.zip). The sheet's formulas recalculate if a value changes.

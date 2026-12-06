@@ -17,6 +17,22 @@ The same criteria were used for every part:
 | Leaves room to add parts later (sockets, spare pins, header) | The arm is meant to be modified and expanded | PR-10, PR-11 |
 | Fails safe (protection features, known state when unplugged) | Motion must stop predictably | PR-12, Regulation 6.3 / 6.7 |
 
+## Final Major Components
+
+The table below is the final set of major parts on the manufactured board. Passive parts, connectors, LEDs and the push button are left out; they are listed in the [BOM](../03-BOM/BOM.md). The sections after the table show the options compared for each function and why each part was chosen.
+
+| Function | Final part | Key ratings | Why it was chosen | Requirements |
+|---|---|---|---|---|
+| Microcontroller | Microchip PIC18F57Q43 Curiosity Nano (DM164150) | 64 MHz, 3.3 V I/O, 12-bit ADC, 16-bit PWM, USB programming and power | Team standard on all three boards; plugs into headers so it can be removed or replaced | PR-07, PR-10, PR-15, PR-16 |
+| H-bridge motor driver | onsemi FAN8100N (12-DIPH-300) | Two channels, 1.5 A per channel, accepts 3.3 V logic inputs | Already in hand ($0); two-input forward/reverse interface matches the PWM pins | PR-07, PR-14, PR-17 |
+| Joint motor | DFRobot FIT0579 micro metal gearmotor, 298:1 | 6 V, 0.43 A maximum stall | Chosen for budget and efficiency; low stall current keeps the 6 V rail and the fuse well inside their ratings | PR-01, PR-07, PR-17 |
+| Motor regulator | STMicroelectronics LM317T, set to 6.0 V | 1.5 A, TO-220, thermal shutdown | No fixed 6 V regulator was orderable; two 1 % resistors set 6.0 V | PR-14 |
+| Logic regulator | STMicroelectronics L7805CV | 5 V, 1.5 A, TO-220 | Supplies the FAN8100N logic (VCC) and the power LED | PR-14 |
+| Power supply | MEAN WELL GST25A09-P1J wall adapter | 9 V, 2.55 A | Enough headroom over the LM317T dropout; external, so mains wiring stays off the board | PR-14, PR-15 |
+| Input protection | Littelfuse 0218001.MXP fuse and onsemi 1N5819 Schottky diode | 1 A slow-blow; 1 A, 40 V | The fuse opens on a sustained fault; the diode blocks a reversed adapter | PR-12, PR-14 |
+
+**Position sensor:** none in the final design. The arm uses timed moves, and spare pins on J4 are kept for a future sensor (see [Hardware V2.0](../08-Hardware-V2/Hardware-V2.md)).
+
 ## H-Bridge Motor Driver
 
 
@@ -327,6 +343,12 @@ The team uses the **Microchip PIC18F57Q43 Curiosity Nano** (DM164150) on every b
 **Why RC4 / RC5 for the motor PWM:** on the PIC18F57Q43 the PPS can route the 16-bit PWM1 outputs only to PORTC and PORTF (checked in the MCC Pin Grid; CCP1 / CCP2 cannot reach PORTB either). RC4 and RC5 were chosen because RC0 / RC1 are reserved for the Nano's optional 32 kHz crystal, RF0 / RF1 carry the debugger's virtual serial port and RF3 drives the Nano's on-board LED. The schematic was changed to match in revision 2.2.
 
 The three team-link inputs read 0 when a wire is unplugged, which the firmware treats as "stop", and both motor PWM outputs start at 0 % on reset, so the motor cannot move until SAFE_OK and RUN_REQ are high (PR-12).
+
+**Final firmware (1.3):**
+
+* UART1 is still configured in MCC, but the final firmware does not use it. All debugging is done with SW1 and DS2, so the board can be tested without a PC terminal.
+* TMR0 is not an MCC module. The firmware sets it up directly as a free-running 1 ms time base.
+* Details are on the [Microcontroller Code](../07-Microcontroller-Code/Microcontroller-Code.md) page.
 
 ### MCC Screenshots
 

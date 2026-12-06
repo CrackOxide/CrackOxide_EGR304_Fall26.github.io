@@ -8,7 +8,7 @@ as part of<br>
 for<br>
 <font size= "5"> Team 107 </font><br>
 
-**Submission: Oct 30, 2026**
+**Final Report: December 2026**
 </center>
 
 ## Introduction
@@ -36,6 +36,15 @@ The Arm Motion Control board turns commands from the team into arm movement:
 * **Team link:** on the 8-pin team link (2 × 4 pin header and jumper wires) it reads SAFE_OK, RUN_REQ, OBJ_HELD and the analog SPEED_SET, and it sends GRIP_CMD and ARM_IN_POS. An unplugged wire reads as "stop".
 * **Debug and expansion:** a status LED, a push button, test points on both rails and GND, a 0.1 in test header (J5) and a spare-I/O header (J4) make the board easy to test and to extend.
 
+### Final Status
+
+* **Individual check-off:** the board was manufactured, assembled and passed the individual Hardware Verification.
+* **Team check-off:** it passed the Team System Verification together with the Gripper and User Controls boards.
+* **Final firmware:** version 1.3.
+
+![Assembled Arm Motion Control board](06-PCB-Design/PCB_Assembled_Top.jpg)
+**Figure 1:** The finished Arm Motion Control board, with the Curiosity Nano fitted.
+
 ### Where to find things
 
 | Section | What it contains |
@@ -47,4 +56,6 @@ The Arm Motion Control board turns commands from the team into arm movement:
 | [05 Power Budget](05-Power-Budget/Power-Budget.md) | Worst-case current on every rail and source, and what it means for the design |
 | [06 PCB Design](06-PCB-Design/PCB-Design.md) | The two-layer PCB layout (top and bottom), the KiCad project and the Gerber files |
 | [07 Microcontroller Code](07-Microcontroller-Code/Microcontroller-Code.md) | The MPLAB X firmware used to verify the board: test mode, team state machine and project zip |
+| [08 Hardware V2.0](08-Hardware-V2/Hardware-V2.md) | What a second version of this board should change, and why |
+| [09 Resources](09-Resources/Resources.md) | The final code project and every download for this board in one place |
 | [Appendix](Appendix/index.md) | Datasheets for every part on the BOM |

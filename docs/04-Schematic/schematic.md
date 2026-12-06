@@ -111,6 +111,17 @@ The team grouped its user needs into eleven categories and turned them into prod
 
 **Signal path, start to finish:** the User board raises SAFE_OK and RUN_REQ → the PIC reads SPEED_SET on the ADC and drives PWM on RC4 (forward) or RC5 (reverse) → the FAN8100N switches the 6 V rail across the motor → when the move is done the PIC raises ARM_IN_POS and GRIP_CMD → the Gripper board answers on OBJ_HELD → the arm moves to the place position. At any point, SAFE_OK going low sets both PWM outputs to 0 % and the motor stops.
 
+## As-Built Notes
+
+The manufactured board follows rev 2.5 exactly; no traces were cut and no jumper wires were added. Only the parts fitted differ:
+
+* **DS2** is a red 3 mm LED, not the yellow LED in the BOM. R10 is unchanged.
+* **J5**, the PWM test header, was not populated. The PWM signals were measured on the Nano header pins instead.
+* **The VR1 heat sink** was not fitted. The motor ran unloaded in the demos, so VR1 dissipated much less than the stall case in the power budget.
+* **J3** is fitted with a shrouded (boxed) 2 × 4 header with the same pinout.
+
 ## Resources
 
-The schematic (rev 2.5) is available as a [*PDF download*](Arm_Motion_Control.pdf). The complete KiCad project (schematic, PCB layout and the YR_Custom symbol and footprint libraries) and the Gerber files are on the [PCB Design](../06-PCB-Design/PCB-Design.md) page.
+* Schematic (rev 2.5, as manufactured): [*PDF download*](Arm_Motion_Control.pdf)
+* Complete KiCad project, including the schematic, the PCB layout and the YR_Custom symbol and footprint libraries: [*Zip download*](../06-PCB-Design/Arm_Motion_Control_KiCad.zip)
+* Gerber files and photos of the manufactured board: on the [PCB Design](../06-PCB-Design/PCB-Design.md) page.
