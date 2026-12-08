@@ -283,17 +283,40 @@ Motor specifications are from the Mouser product page and the DFRobot specificat
 
 **Rationale:** The first submission chose a 12 V 5 A adapter for the 12 V motor. With the 6 V motor, the [Power Budget](../05-Power-Budget/Power-Budget.md) shows a worst-case input current of about 647 mA with the FIT0579 motor, so 5 A is not needed, and a lower input voltage keeps the 6 V linear regulator cool: (8.55 V − 6 V) × 0.63 A ≈ 1.6 W at 9 V, compared with about 3.5 W from 12 V. The 9 V supply still leaves enough headroom for the LM317T dropout. It is a regulated, protected, low-voltage desktop supply (Regulation 6.1), it costs less than the 12 V options (PR-17), and the battery pack was rejected because it cannot deliver stall current and needs a charger.
 
-## Voltage Regulation
+## Motor Voltage Regulator (6 V rail, VR1)
 
-The board needs a 6 V motor rail and a 5 V logic rail from the 9 V input. The 3.3 V logic rail is made by the MIC5353 regulator on the Curiosity Nano, which runs from USB.
+The board needs a 6 V motor rail and a 5 V logic rail from the 9 V input. The 3.3 V logic rail is made by the MIC5353 regulator on the Curiosity Nano, which runs from USB. This section covers the 6 V rail; the next section covers the 5 V rail.
 
 1. STMicroelectronics L7806CV, fixed 6 V regulator, TO-220
 
     | Pros | Cons |
     | ---- | ---- |
     | Fixed 6 V output, no external resistors. | L7806CV, L7806ABV and MC7806 are listed as obsolete or not orderable at Mouser, and ordering obsolete parts is a listed common mistake. |
+    | Same TO-220 package and pinout family as the L7805CV, with current limit and thermal shutdown. | Needs about 2 V of headroom, the same as the LM317T. |
 
-2. STMicroelectronics LM317T, adjustable regulator, TO-220 (**selected for the 6 V rail, VR1**)
+2. Texas Instruments LM1084IT-ADJ, 5 A adjustable low-dropout regulator, TO-220
+
+    * About $2.37/each
+    * [link to product](https://www.mouser.com/c/?q=LM1084IT-ADJ%2FNOPB)
+
+    | Pros | Cons |
+    | ---- | ---- |
+    | Low dropout (1.5 V maximum at full load, less at the motor's current), so more headroom from the 8.55 V after the diode. | 5 A rating is far more than the 0.43 A stall current; it costs about three times as much as the LM317T. |
+    | Same ADJ / OUT / IN pin order as the LM317T, and the same two-resistor output setting. | Needs a larger output capacitor (10 µF tantalum) to stay stable. |
+    | Current limit and thermal shutdown. | Still a linear regulator: it wastes the same (V<sub>in</sub> − 6 V) × I as heat. |
+
+3. Texas Instruments LM2596T-ADJ, 3 A adjustable buck (switching) regulator, TO-220-5
+
+    * About $5.29/each
+    * [link to product](https://www.mouser.com/c/?q=LM2596T-ADJ%2FNOPB)
+
+    | Pros | Cons |
+    | ---- | ---- |
+    | Switching regulator: much less heat than a linear regulator, so no heat sink would be needed. | Needs an external 33 µH inductor, a Schottky catch diode and larger capacitors, so more parts and board area. |
+    | Through-hole TO-220-5 package; 4.5 V to 40 V input. | 150 kHz switching noise must be kept away from the PIC's analog input (SPEED_SET), which needs careful layout. |
+    | 3 A output, current limit and thermal shutdown. | Most expensive of the four options and harder for students to follow. |
+
+4. STMicroelectronics LM317T, adjustable regulator, TO-220 (**selected**)
 
     <img width="150" alt="TO-220 package (from the LM317 datasheet)" src="../lm317_to220.png" />
 
@@ -303,8 +326,50 @@ The board needs a 6 V motor rail and a 5 V logic rail from the 9 V input. The 3.
     | ---- | ---- |
     | In stock and cheap; 1.5 A output, current limit, thermal shutdown. | Needs two resistors: R11 = 240 Ω and R12 = 910 Ω give Vout = 1.25 V × (1 + 910 / 240) = 6.0 V. |
     | Output can be trimmed if the motor needs a different voltage. | Needs about 2 V of headroom and a heat sink at full load (2.4 W). |
+    | Simple: only two resistors and two capacitors. | Linear regulator, so the voltage difference is lost as heat. |
 
-3. STMicroelectronics L7805CV, fixed 5 V regulator, TO-220 (**selected for the 5 V rail, VR2**)
+**Choice:** Option 4, LM317T.
+
+**Rationale:** A fixed 6 V regulator would be simplest, but none was orderable, so the LM317T is set to 6.0 V with two 1 % resistors. It is cheap and in stock (PR-17), its current limit and thermal shutdown protect the board at motor stall (PR-14, Regulation 6.7), and it needs only four extra parts. The LM1084 gives more headroom but costs three times as much for current the motor never draws. The LM2596 buck regulator would run cooler, but it adds an inductor, a diode and switching noise next to the analog SPEED_SET input; it is kept as an idea for [Hardware V2.0](../08-Hardware-V2/Hardware-V2.md). The power budget sets the heat sink for VR1.
+
+## Logic Voltage Regulator (5 V rail, VR2)
+
+The 5 V rail supplies only the FAN8100N logic input (VCC) and the power LED, about 14 mA in total.
+
+1. Texas Instruments LM2940CT-5.0, 1 A low-dropout 5 V regulator, TO-220
+
+    * About $1.94/each
+    * [link to product](https://www.mouser.com/c/?q=LM2940CT-5.0%2FNOPB)
+
+    | Pros | Cons |
+    | ---- | ---- |
+    | Low dropout (about 0.5 V), so it would keep working even if the input dropped well below 9 V. | About three times the price of the L7805CV. |
+    | Reverse-battery and overvoltage protection built in. | Needs a 22 µF output capacitor with a limited ESR range to stay stable. |
+    | Current limit and thermal shutdown. | 1 A rating is much more than the 14 mA load. |
+
+2. Microchip MCP1702-5002E/TO, 250 mA low-dropout 5 V regulator, TO-92
+
+    * About $0.52/each
+    * [link to product](https://www.mouser.com/c/?q=MCP1702-5002E%2FTO)
+
+    | Pros | Cons |
+    | ---- | ---- |
+    | Very low quiescent current (2 µA) and low dropout. | Maximum input is 13.2 V, so a wrong 15 V or higher adapter would destroy it. |
+    | Small TO-92 package; stable with 1 µF ceramic capacitors. | TO-92 package can dissipate only a little heat, which limits extra 5 V loads. |
+    | Cheap and made by Microchip, like the PIC. | 250 mA limit leaves less room for future 5 V loads. |
+
+3. STMicroelectronics L78L05ACZ, 100 mA 5 V regulator, TO-92
+
+    * About $0.23/each
+    * [link to product](https://www.mouser.com/c/?q=L78L05ACZ)
+
+    | Pros | Cons |
+    | ---- | ---- |
+    | Cheapest option; same 78xx family as the L7805CV, so the circuit is identical. | 100 mA limit leaves little room for 5 V loads added later. |
+    | Up to 30 V input, current limit and thermal shutdown. | Needs about 1.7 V to 2 V of headroom, like the L7805CV. |
+    | Small TO-92 package. | Higher quiescent current (about 6 mA) than the MCP1702. |
+
+4. STMicroelectronics L7805CV, fixed 5 V regulator, TO-220 (**selected**)
 
     <img width="130" alt="TO-220 package (from the L78 datasheet)" src="../l7805_to220.png" />
 
@@ -313,14 +378,120 @@ The board needs a 6 V motor rail and a 5 V logic rail from the 9 V input. The 3.
     | Pros | Cons |
     | ---- | ---- |
     | Fixed 5 V, 1.5 A, current limit and thermal shutdown; only 0.33 µF in and 0.1 µF out. | Linear regulator wastes power as heat, which is negligible at about 14 mA (0.08 W). |
+    | Up to 35 V input, so it survives a wrong adapter. | Larger than the TO-92 options. |
+    | Same TO-220 package as VR1, and plenty of current for 5 V loads added later. | |
 
-**Choice:** LM317T for the 6 V motor rail and L7805CV for the 5 V logic rail.
+**Choice:** Option 4, L7805CV.
 
-**Rationale:** A fixed 6 V regulator would be simplest, but none was orderable, so the LM317T is set to 6.0 V with two 1 % resistors. Both regulators are TO-220 through-hole parts with built-in current limiting and thermal shutdown (PR-14, Regulation 6.7), and both are cheap and in stock (PR-17). The power budget sets the heat sink for VR1 and confirms that VR2 needs none. Keeping the motor rail and logic rail on separate regulators stops motor current spikes from disturbing the FAN8100N logic supply.
+**Rationale:** The 5 V load is small, so any of the four would work. The L7805CV was chosen because it is cheap and in stock (PR-17), it has built-in current limiting and thermal shutdown (PR-14, Regulation 6.7), its 35 V input rating survives a wrong adapter, and its 1.5 A rating leaves room for 5 V parts added later (PR-11). Keeping the motor rail and the logic rail on separate regulators stops motor current spikes from disturbing the FAN8100N logic supply. The power budget confirms that VR2 needs no heat sink.
+
+## Input Fuse (F1)
+
+The fuse protects the board and the adapter if a short or a stalled motor draws too much current. The [Power Budget](../05-Power-Budget/Power-Budget.md) gives a worst-case input current of about 647 mA.
+
+1. Littelfuse RXEF110, resettable PTC fuse, 1.1 A hold / 2.2 A trip, radial
+
+    * $0.49/each
+    * [link to product](https://www.mouser.com/c/?q=RXEF110)
+
+    | Pros | Cons |
+    | ---- | ---- |
+    | Resets itself after the fault is removed, so nothing has to be replaced. | Trips slowly (seconds, not milliseconds) at moderate overloads. |
+    | Cheap and solders straight into the board, no holder needed. | About 0.15 Ω resistance, which drops about 0.1 V at full load and reduces the LM317T headroom. |
+    | 72 V rating, far above 9 V. | Its hold current changes with temperature, and it still passes a small current after it trips. |
+
+2. Littelfuse 37211000411, TR5 1 A time-lag fuse, radial
+
+    * About $1.01/each
+    * [link to product](https://www.mouser.com/c/?q=37211000411)
+
+    | Pros | Cons |
+    | ---- | ---- |
+    | Small radial body that solders straight into the board, no clips needed. | Replacing a blown fuse means desoldering it. |
+    | Time-lag, so it ignores the short current surge at power-up and motor start. | More expensive than a glass 5 × 20 mm fuse. |
+    | 1 A, 250 V rating with a full datasheet. | |
+
+3. Littelfuse 0235001.MXP, 1 A fast-acting 5 × 20 mm glass fuse
+
+    * About $0.20/each
+    * [link to product](https://www.mouser.com/c/?q=0235001.MXP)
+
+    | Pros | Cons |
+    | ---- | ---- |
+    | Cheapest; fits the same 5 × 20 mm clips as the selected fuse. | Fast-acting, so it can blow on the surge that charges the input capacitors or starts the motor. |
+    | Opens quickly on a hard short. | Glass body can break if handled roughly. |
+    | Easy to swap without soldering. | |
+
+4. Littelfuse 0218001.MXP, 1 A slow-blow (time-lag) 5 × 20 mm glass fuse, in Keystone 3517 clips (**selected**)
+
+    * Listed without cost in the [BOM](../03-BOM/BOM.md); clips $0.33/each
+    * [link to product](https://www.mouser.com/en/ProductDetail/Littelfuse/0218001.MXP?qs=RpX4E3T4PRboybtLF01bxg%3D%3D)
+
+    | Pros | Cons |
+    | ---- | ---- |
+    | Time-lag, so power-up and motor-start surges do not blow it. | The two clips take more board space than a radial fuse. |
+    | Can be replaced in seconds without soldering, which suits a teaching board. | Glass body can break if handled roughly. |
+    | 1 A rating is above the 647 mA worst case but well below the 2.55 A adapter limit. | Must be replaced after it blows. |
+
+**Choice:** Option 4, 0218001.MXP slow-blow fuse in clips.
+
+**Rationale:** A slow-blow fuse rated 1 A stays intact during normal surges but opens on a sustained fault, well before the adapter's 2.55 A limit (PR-12, PR-14). Using clips means a student can replace a blown fuse without a soldering iron (PR-10). The resettable PTC was not chosen because it trips slowly and its resistance takes away some of the LM317T's headroom; the fast-acting fuse could blow on start-up surges.
+
+## Reverse-Polarity Protection (D1)
+
+The diode in series with the 9 V input blocks current if an adapter with the wrong polarity is plugged in. Every volt it drops is taken from the LM317T's headroom: the LM317T needs about 8 V in to make 6 V.
+
+1. onsemi 1N4001G, 1 A 50 V standard rectifier diode, DO-41
+
+    * About $0.08/each
+    * [link to product](https://www.mouser.com/c/?q=1N4001G)
+
+    | Pros | Cons |
+    | ---- | ---- |
+    | Cheapest and stocked in the lab. | Forward drop of about 0.9 V to 1.1 V leaves only about 8 V, with almost no headroom for the LM317T. |
+    | Same DO-41 package as the 1N5819. | Wastes about 0.6 W at full load. |
+    | 50 V reverse rating. | |
+
+2. onsemi 1N5822RLG, 3 A 40 V Schottky diode, DO-201AD
+
+    * About $0.45/each
+    * [link to product](https://www.mouser.com/c/?q=1N5822RLG)
+
+    | Pros | Cons |
+    | ---- | ---- |
+    | Lower forward drop than the 1N5819 at the same current because of its larger die. | Larger DO-201AD body with thick leads, which need bigger holes and pads. |
+    | 3 A rating gives a large margin. | More current rating than the board needs. |
+    | 40 V reverse rating. | |
+
+3. Infineon IRF9Z34NPBF, P-channel MOSFET used as an "ideal diode", TO-220
+
+    * About $2.59/each
+    * [link to product](https://www.mouser.com/c/?q=IRF9Z34NPBF)
+
+    | Pros | Cons |
+    | ---- | ---- |
+    | About 0.1 Ω on-resistance, so it drops only about 0.07 V at full load and gives the LM317T the most headroom. | Most expensive, and the largest package. |
+    | Almost no heat. | Needs a gate resistor (and a Zener for higher input voltages), so more parts. |
+    | 55 V rating. | The circuit is less obvious to students than a single diode. |
+
+4. onsemi 1N5819RLG, 1 A 40 V Schottky diode, DO-41 (**selected**)
+
+    * $0.55/each
+    * [link to product](https://www.mouser.com/en/ProductDetail/onsemi/1N5819RLG?qs=y2kkmE52mdN7fhfvNgYV6A%3D%3D)
+
+    | Pros | Cons |
+    | ---- | ---- |
+    | Schottky drop of about 0.45 V at the board's current leaves 8.55 V, enough for the LM317T. | 1 A rating has less margin than the 1N5822 (still above the 647 mA worst case). |
+    | Small DO-41 package; one part, no extra circuit. | Drops more voltage than the MOSFET option. |
+    | Cheap and in stock. | |
+
+**Choice:** Option 4, 1N5819.
+
+**Rationale:** The 1N5819 is the simplest part that leaves enough headroom for the LM317T to make 6 V from a 9 V adapter (PR-14). The 1N4001 drops too much voltage, the 1N5822 is larger than needed, and the P-MOSFET adds parts and cost; the P-MOSFET is listed as an improvement in [Hardware V2.0](../08-Hardware-V2/Hardware-V2.md).
 
 ## Microcontroller and MCC Configuration
 
-The team uses the **Microchip PIC18F57Q43 Curiosity Nano** (DM164150) on every board. It is powered and programmed over USB, runs at 3.3 V, and plugs into female headers so it can be removed (PR-10). The table below is the MCC configuration for this board: every peripheral and pin the Arm Motion Control firmware uses.
+The team uses the **Microchip PIC18F57Q43 Curiosity Nano** (DM164150) on every board. This was a team decision made at the start of the project so that all three boards share one toolchain and one set of code, so other microcontrollers are not compared here. It is powered and programmed over USB, runs at 3.3 V, and plugs into female headers so it can be removed (PR-10). The table below is the MCC configuration for this board: every peripheral and pin the Arm Motion Control firmware uses.
 
 | Function | MCC module | Pin | Direction | Settings |
 |---|---|---|---|---|

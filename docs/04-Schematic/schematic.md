@@ -30,6 +30,8 @@ This schematic is the Arm Motion Control subsystem of Team 107 Simple Educationa
 ![Arm Motion Control schematic](Arm_Motion_Control_page-0001.png)
 **Figure 1:** Arm Motion Control schematic (click the image to enlarge).
 
+**Note on J2 and the motor:** J2 is the screw terminal that connects to the joint motor B1. The motor is not on the PCB, so it cannot be connected directly in the schematic; the lines from J2 to B1 (inside the dashed "OFF-BOARD" box) are for illustration only and are not PCB traces. The motor's + lead goes to J2 pin 1 (MOTOR+) and its − lead to J2 pin 2 (MOTOR−).
+
 **Revision 2.5 (2026-11-06), test points for PCB bring-up:**
 
 * **J5** test header (1 × 6, 2.54 mm): pin 1 PWM1 (RC4), 2 PWM2 (RC5), 3 SPEED_SET (RA1), 4 ARM_IN_POS (RD4, before R6), 5–6 GND. The nets have named labels (PWM1, PWM2, SPEED_SET, ARM_IN_POS).
@@ -60,7 +62,7 @@ The PIC18F57Q43 on this board runs at **3.3 V**. It is powered by the Curiosity 
 | Regulator current | 3.3 V loads need about 99 mA with margin ([Power Budget](../05-Power-Budget/Power-Budget.md)); MIC5353 supplies 500 mA | ✔ |
 | PIC → FAN8100N inputs (RC4, RC5) | FAN8100N input high ≥ 1.8 V, input low ≤ 0.7 V, input current ≤ 200 µA; datasheet lists "3.3 V and 5 V micro-controller interface" ([datasheet](../Appendix/Datasheets/FAN8100N,MTC.pdf)) | A 3.3 V output is well above 1.8 V. The FAN8100N logic supply is 5 V, but its inputs only need 1.8 V, so no level shifter is needed ✔ |
 | SPEED_SET analog input (RA1) | ADC reference = VDD = 3.3 V; the User board's speed knob also runs from its Nano's 3.3 V, so the signal is 0 – 3.3 V | ✔ |
-| Team-link signals to and from the other boards | All three boards use PIC18F57Q43 Curiosity Nanos at 3.3 V, so every logic level on the team link is 0 / 3.3 V | ✔ **All three Nanos must stay at 3.3 V.** If one board's target voltage were changed to 5 V, its outputs would exceed this PIC's 3.3 V supply. |
+| Team-link signals to and from the other boards | The team link was defined as 0 / 3.3 V logic. The User board's Nano runs at 3.3 V. In the final build the Gripper PIC runs at 5 V, so its OBJ_HELD output (into RD3) is a 5 V signal | ✔ OBJ_HELD passes through a **1.3 kΩ series resistor** on the breadboard, which limits the current into RD3's input protection diode to about 1 mA. The Arm board's 3.3 V outputs (GRIP_CMD, ARM_IN_POS) were read correctly by the 5 V Gripper board. |
 | Debug LED DS2 on RE0 | (3.3 V − 2.1 V) / 330 Ω ≈ 3.6 mA, a small load for one I/O pin | ✔ |
 | Debug button SW1 on RE1 | Internal weak pull-up to 3.3 V; the button pulls to GND | ✔ |
 | J4 3.3 V pin | Comes from VTG, so an add-on sensor runs at the same 3.3 V logic level as the PIC | ✔ |
@@ -119,6 +121,7 @@ The manufactured board follows rev 2.5 exactly; no traces were cut and no jumper
 * **J5**, the PWM test header, was not populated. The PWM signals were measured on the Nano header pins instead.
 * **The VR1 heat sink** was not fitted. The motor ran unloaded in the demos, so VR1 dissipated much less than the stall case in the power budget.
 * **J3** is fitted with a shrouded (boxed) 2 × 4 header with the same pinout.
+* **Schematic note added after manufacture:** a dashed "OFF-BOARD" box and a note at J2 make clear that the motor B1 is off the board. Nothing in the circuit changed.
 
 ## Resources
 
